@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarot Esencial ✨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔮 Tarot Esencial</h1>
+    <p>Descubre lo que el universo tiene preparado para ti</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Conecta con tu energía</h2>
+      <p>Elige tus cartas y recibe una lectura personalizada según tu momento actual.</p>
+      <button id="btnLeer">Tirar cartas 🃏</button>
+    </section>
+
+    <section id="resultado" class="resultado oculto">
+      <h3>Tu mensaje del tarot:</h3>
+      <p id="mensaje"></p>
+      <button id="btnOtra">Otra lectura</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Tarot Esencial | Energía, intuición y destino</p>
+  </footer>
+
+  <script>
+    const mensajes = [
+      "El universo te recuerda que cada final trae un nuevo comienzo.",
+      "La abundancia llega cuando confías en tu intuición.",
+      "Escucha tu voz interior, ella tiene la respuesta.",
+      "No temas soltar lo que ya no vibra contigo.",
+      "Tu energía atrae lo que reflejas: mantén la calma y la fe."
+    ];
+
+    const btnLeer = document.getElementById("btnLeer");
+    const btnOtra = document.getElementById("btnOtra");
+    const resultado = document.getElementById("resultado");
+    const mensaje = document.getElementById("mensaje");
+
+    btnLeer.addEventListener("click", () => {
+      const random = Math.floor(Math.random() * mensajes.length);
+      mensaje.textContent = mensajes[random];
+      resultado.classList.remove("oculto");
+      btnLeer.style.display = "none";
+    });
+
+    btnOtra.addEventListener("click", () => {
+      resultado.classList.add("oculto");
+      btnLeer.style.display = "inline-block";
+    });
+  </script>
+</body>
+	</html>
